@@ -41,3 +41,17 @@ Les rapports [612](612.json) et [613](613.json) concernent respectivement C02 Q1
 Les colonnes sont des médianes sur les poses mesurées. Le rapport des variances empiriques utilise les moments centrés sur les mêmes blocs complets. Il est distinct du carré du rapport de deux médianes. Le calcul prédit par les covariances est une identité de décomposition du bruit sur les pixels voisins. Il vérifie la cohérence du calcul sans constituer une validation indépendante.
 
 La question scientifique est de savoir si le signal supplémentaire accumulé compense ce bruit. Pour y répondre il faut confronter les deux chemins à couvertures et mouvements identiques, avec la calibration du fond et un contrôle des fausses alertes. Un facteur calculé pour une autre mosaïque, après empilement, ne doit pas être appliqué comme une constante universelle.
+
+## Quelle fraction du signal reste après regroupement ?
+
+Sur les cartes du champ 612 C02, 230 des 240 injections couvrent au moins douze poses sur dix nuits d’entraînement avec une durée de 240 jours. Parmi elles, 229 ont assez de contrôles exploitables et une réponse 1× positive. La médiane des rapports individuels de réponse calibrée 2×2 / 1× vaut **0,596**. Les 10e et 90e percentiles sont 0,453 et 0,768. Le 1× conserve plus de signal sur 228 des 229 trajectoires. Le remplacement de la dispersion robuste par l’écart-type donne un rapport médian de 0,600. Ces quantiles décrivent la dispersion des cas, sans constituer un intervalle de confiance.
+
+Le [tableau agrégé](retention-612.json) distingue la population totale, le sous-ensemble couvert et les cellules de distance et magnitude. Les colonnes par cellule portent sur l’ensemble de la cellule, y compris les cas peu couverts. Chaque méthode utilise les mêmes positions vraies sur les poses d’entraînement. Le signal est la différence entre cartes injectées et originales. Le bruit est mesuré sur les cartes originales autour de 48 trajectoires décalées d’un nombre pair de pixels pour conserver la phase. Il faut au moins 24 contrôles avec 85 % du poids de référence. La normalisation principale utilise 1,4826 fois l’écart absolu médian. Le regroupement additionne les pixels valides puis interpole bilinéairement. Les cartes 1× sont déjà filtrées et ont un pas de 2,024″.
+
+Le module [retention.py](retention.py) fournit le noyau NumPy autonome. Appeler measure avec un itérateur de cartes et de positions projetées comme décrit dans sa documentation, en excluant préalablement les nuits de réserve. Chaque état est un dictionnaire contenant d (90, 120 ou 150) et mag (22, 22,5, 23 ou 23,5). Les tests utilisent des entrées synthétiques.
+
+```sh
+python -m unittest noise.test_retention
+```
+
+Cette comparaison spatiale à trajectoire connue exclut les écarts de grille, la calibration par sous-époque et la sélection des pics. Elle ne mesure ni un gain de complétude à l’aveugle ni la sensibilité atteinte sur un autre objet ou un autre champ.
