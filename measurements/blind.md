@@ -69,3 +69,16 @@ Une petite fenêtre par paire de quadrants, avec les mêmes bornes de distance e
 | 613 C06 Q3 et Q4 | 2×2 | 6 / 6 | 0 / 0 | +0,30 |
 
 Aucune piste n’est promue à partir de la réserve. Les fenêtres sont trop petites pour établir le taux de faux positifs à l’échelle d’un champ. Ces essais CPU ne permettent pas d’exclure un objet dans les quadrants observés.
+
+### Deux injections isolées à r = 22,5
+
+Pour tester la concurrence entre sources artificielles, on a créé deux nouvelles fenêtres d’essai sur 612 C02 avec une seule injection chacune à 120 UA, dans deux petites régions, et comparé les deux pas sur chaque injection. La première région est celle du test à r = 22. La seconde est décalée de 40 cellules de mosaïque. L’intervalle reste 119,95 à 120,05 UA. La recherche ignore l’état orbital de la source dans cet intervalle. Les deux injections sont couvertes.
+
+| Cas | Nuits utiles d’entraînement à position connue | Δ forcé | Propositions 1× / 2×2 | Récupérations 1× / 2×2 |
+|---|---:|---:|---:|---:|
+| A | 59 | 7,67 | 1 / 2 | 0 / 0 |
+| B | 77 | 8,42 | 6 / 7 | 0 / 0 |
+
+Aucune famille ne franchit le classement final, y compris dans les contrôles inversés. Les deux trajectoires ont été manquées même en l’absence d’autres injections dans le lot. Leur réponse à orbite exacte a été mesurée après scellement sur toutes les nuits d’entraînement avec des pixels valides. L’amorçage utilise seulement deux saisons, un masque supplémentaire et une grille discrète. Comparer directement le Δ forcé au seuil d’amorçage serait trompeur. Deux exemples ne suffisent pas pour chiffrer un gain ou une perte de complétude.
+
+Le [tableau des fenêtres](windows.csv) donne les deux sens de chaque calcul, le nombre de couples position et mouvement testés, les propositions et les décisions. Les colonnes de récupération s’appliquent seulement aux injections en sens direct. Les premières exécutions 2×2 sur 612 ne consignaient pas la dispersion. La valeur de 1,388 citée ci-dessus provient d’une répétition du sens direct avec journalisation. Les temps correspondent à chaque sens sur CPU partagé et excluent l’initialisation commune. Ils ne prédisent pas un coût L4.
