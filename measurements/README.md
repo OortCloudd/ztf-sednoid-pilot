@@ -1,6 +1,6 @@
 # Test sur cartes réelles du plan galactique
 
-[Décision et critères de réussite](decision.md) · [Résultats de la recherche à l’aveugle](blind.md) · [Diagnostic du bruit spatial](https://github.com/OortCloudd/ztf-sednoid-pilot/pull/5)
+[Comparaison des moteurs, essai VP113 et prochaine expérience](moteurs.md) · [Décision et critères de réussite](decision.md) · [Résultats de la recherche à l’aveugle](blind.md) · [Diagnostic du bruit spatial](https://github.com/OortCloudd/ztf-sednoid-pilot/pull/5)
 
 Les sources sont artificielles et les fonds proviennent de ZTF. Les tableaux donnent la médiane du changement de score au passage de la source, à trajectoire connue, après retrait du fond non injecté au même endroit. La dernière colonne compte les objets dont cette différence atteint huit, toutes distances confondues. Les CSV contiennent les effectifs et les quantiles. Les valeurs ne sont ni une complétude à l’aveugle ni des probabilités de découverte.
 

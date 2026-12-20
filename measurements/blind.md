@@ -1,5 +1,7 @@
 # Recherche par paires sur L4
 
+[Comparaison des moteurs, essai VP113 et prochaine expérience](moteurs.md)
+
 Sur les 240 objets injectés dans les cartes de différence de 612 C02 Q1 et Q2, **20 ont franchi la sélection et ont été associés à une trajectoire injectée**. Tous avaient r = 22. Le score à l’orbite exacte peut donc être élevé alors que la recherche échoue. Les cartes d’entrée contiennent le fond réel. Les seuils de cette expérience n’utilisent aucune position vraie. Les répertoires de réponses et de recherche ont été séparés. Les paramètres du calcul ont été fixés avant l’examen des tableaux de réponse et les sorties scellées avant l’association. L’expérience reste un test interne, sans juge externe indépendant.
 
 | Magnitude r | 90 UA | 120 UA | 150 UA | Ensemble |

@@ -1,5 +1,7 @@
 # Où consacrer le prochain calcul ?
 
+[Comparaison des moteurs, essai VP113 et prochaine expérience](moteurs.md)
+
 **Garder le pilote localisé.** La méthode des paires a retrouvé 20 des 58 objets couverts à r = 22 et aucun des 58 à r = 22,5. Le test sur les cartes complètes échoue au critère d’extension. Pour une nouvelle expérience, privilégier l’accumulation sur les cartes à 2,024″ par pixel, en amont de la sélection, dans des fenêtres déclarées à l’avance. Garder la méthode par paires pour les objets brillants et le regroupement spatial 2×2 comme témoin du coût et de la sensibilité. [Résultats détaillés](blind.md)
 
 Le mot « paire » peut décrire deux quadrants voisins, ou deux pics séparés dans le temps. Le 2×2 désigne encore une autre opération, la somme d’un carré de quatre pixels voisins dans la branche d’accumulation temporelle. On ne peut pas attribuer le résultat du détecteur par paires au seul regroupement de pixels.
