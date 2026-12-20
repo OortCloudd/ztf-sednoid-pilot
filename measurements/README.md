@@ -1,6 +1,6 @@
 # Test sur cartes réelles du plan galactique
 
-[Recherche par paires sur L4 et comparaison avec les trajectoires injectées](blind.md) · [Mesure du bruit d’entrée](https://github.com/OortCloudd/ztf-sednoid-pilot/pull/5)
+[Résultats de la recherche à l’aveugle](blind.md) · [Diagnostic du bruit spatial](https://github.com/OortCloudd/ztf-sednoid-pilot/pull/5)
 
 Les sources sont artificielles et les fonds proviennent de ZTF. Les tableaux donnent la médiane du changement de score au passage de la source, à trajectoire connue, après retrait du fond non injecté au même endroit. La dernière colonne compte les objets dont cette différence atteint huit, toutes distances confondues. Les CSV contiennent les effectifs et les quantiles. Les valeurs ne sont ni une complétude à l’aveugle ni des probabilités de découverte.
 
@@ -59,5 +59,25 @@ La correction combine masquage de persistance, pondération et retrait des rési
 | 22,5 | 6,32 | 8,94 | 12,66 | 30 / 60 |
 | 23,0 | 3,17 | 5,41 | 6,27 | 11 / 60 |
 | 23,5 | 2,15 | 3,16 | 4,60 | 0 / 60 |
+
+## 612 C05 Q3 et C06 Q4 · validation sur 2 178 poses
+
+### Nuits d’entraînement
+
+| r | 90 UA | 120 UA | 150 UA | Δ ≥ 8 |
+|---|---:|---:|---:|---:|
+| 22,0 | 17,67 | 22,94 | 22,26 | 58 / 60 |
+| 22,5 | 12,71 | 14,71 | 16,08 | 54 / 60 |
+| 23,0 | 7,28 | 8,92 | 10,11 | 34 / 60 |
+| 23,5 | 4,68 | 5,96 | 6,40 | 3 / 60 |
+
+### Nuits réservées
+
+| r | 90 UA | 120 UA | 150 UA | Δ ≥ 8 |
+|---|---:|---:|---:|---:|
+| 22,0 | 9,75 | 12,61 | 12,09 | 48 / 60 |
+| 22,5 | 7,05 | 7,69 | 8,54 | 22 / 60 |
+| 23,0 | 3,90 | 4,49 | 5,39 | 0 / 60 |
+| 23,5 | 2,76 | 3,16 | 3,45 | 0 / 60 |
 
 Les données de contrôle restent agrégées. Le prototype public sur données simulées est disponible dans [le dossier photometry](https://github.com/OortCloudd/ztf-sednoid-pilot/tree/pilot/repro/photometry). Le pipeline de production sur images ZTF est distinct.

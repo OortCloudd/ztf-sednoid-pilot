@@ -22,3 +22,29 @@ Chaque cellule a reçu 20 objets. Les dénominateurs comptent les objets couvran
 ### Contrôle restreint
 
 Un test séparé sur la fenêtre de 119,95 à 120,05 UA et 16 × 16 pixels de mosaïque a placé trois objets artificiels de r = 22, dont un seul à la distance testée. En mode intermédiaire 2×2 sur CPU, ce dernier a été récupéré en aveugle dans la fenêtre et le contrôle inversé est resté vide. Sur la même petite région sans injection, les deux amorces directes ont été écartées au classement. La petite couverture et le choix de l’intervalle empêchent toute extrapolation à l’ensemble du champ.
+
+### À quel moment les trajectoires sont-elles perdues ?
+
+La comparaison a été réalisée après scellement des listes. Elle couvre les 60 injections par niveau de luminosité, y compris les cas peu observés. Le tableau compte une injection une seule fois par colonne. Le critère de proximité cherche un pic à moins de trois secondes d’arc à la date centrale des images. Deux pics doivent être séparés d’au moins 240 jours pour la troisième colonne. On vérifie ensuite si une telle paire figure dans les 512 liens conservés.
+
+| r | Pic proche | Deux pics espacés | Lien retenu | Association finale stricte |
+|---|---:|---:|---:|---:|
+| 22,0 | 50 | 35 | 29 | 20 |
+| 22,5 | 12 | 1 | 0 | 0 |
+| 23,0 | 0 | 0 | 0 | 0 |
+| 23,5 | 0 | 0 | 0 | 0 |
+
+En élargissant le rayon à cinq secondes d’arc, deux sources de magnitude 22,5 présentent deux pics suffisamment espacés. Aucune n’obtient de lien retenu. [Comptages par distance](links.csv). Le rapprochement ignore la pente du mouvement et admet des coïncidences. Inversement, un pic décalé peut mener à une orbite correcte. La dernière colonne applique le juge orbital indépendant.
+
+À r = 22,5, la variation mesurée à position connue dépasse ou atteint huit dans 54 cas sur 60 avant le masque supplémentaire, alors que la recherche par paires n’aboutit à aucune association. Ce constat motive une accumulation avant la sélection de pics et des contrôles sur la même surface.
+
+### Pas d’accumulation et résolution
+
+Le même lot restreint a été rejoué sur CPU aux deux pas, avec 96 012 hypothèses de mouvement en direct et le même nombre en contrôle, deux saisons pour la sélection et les autres nuits de recherche pour l’affinage. La surface est identique, avec 16 × 16 cellules de 4,048″ ou 32 × 32 cellules de 2,024″. Le passage 1× traite quatre fois plus de positions. Les mouvements testés n’ont pas été densifiés. Les deux tests ont retrouvé le seul objet dans la tranche (r = 22) et aucun des deux contrôles inversés n’a produit de famille retenue. Les fenêtres temporelles choisies dans les deux sens diffèrent légèrement.
+
+| Pas initial | Score d’amorce de l’objet | Score après affinage | Associations | Familles en contrôle |
+|---|---:|---:|---:|---:|
+| 2×2 | 8,86 | 11,52 | 1/1 | 0 |
+| 1× | 7,87 | 11,79 | 1/1 | 0 |
+
+Cette seule injection, à phase de pixel particulière, ne permet pas de départager les méthodes. L’amorce 2×2 était plus forte dans ce cas précis et les deux classements finaux ont conservé l’objet. L’écart de score après optimisation ne correspond pas à un gain mesuré de profondeur. Le test à grande échelle d’une source faible critiquement dépendante de la phase reste nécessaire. Les deux modes ont aussi passé le test de bout en bout sur une orbite artificielle à 149,95 UA sur CPU et sur L4.
