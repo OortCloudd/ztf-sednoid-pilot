@@ -28,3 +28,16 @@ Les sections `zg`, `zr` et `combined` de `by_filter` décrivent chacune les pose
 - `variance_ratio` est le rapport des variances ordinaires. Les corrélations de Pearson `rho_x`, `rho_y` et `rho_diagonal` portent respectivement sur les deux paires horizontales, les deux verticales et les deux diagonales de chaque bloc. À variance égale et moyenne commune sur les quatre positions, le rapport prévu est 1 + ρₓ + ρᵧ + ρ_diagonale, stocké dans `predicted_variance_ratio`. L’égalité est approximative en présence d’inhomogénéités.
 
 Avec un bruit indépendant, le rapport de variance tend vers 1. Avec quatre pixels identiques par bloc, il vaut 4. Ces grandeurs caractérisent le bruit spatial des cartes d’entrée. Il faut encore mesurer la réponse des sources et les fluctuations après décalage des cartes. La calibration par sous-époque d’un empilement dépend aussi des mouvements, des poids, des masques et des interpolations. Le diagnostic ne mesure ni cette calibration, ni la complétude de la recherche, ni la largeur de la PSF.
+
+## Résultats sur les deux champs pilotes
+
+Les rapports [612](612.json) et [613](613.json) concernent respectivement C02 Q1 + Q2 et C06 Q3 + Q4. Le calcul utilise la même géométrie de fenêtres et le même filtre de validité pour comparer chaque image à elle-même.
+
+| Champ | Poses mesurées | σ robuste 1× | σ robuste 2×2 | Rapport des variances empiriques | Rapport prédit par les covariances |
+|---|---:|---:|---:|---:|---:|
+| 612 | 93 | 1,038 | 1,408 | 1,919 | 1,920 |
+| 613 | 110 | 1,038 | 1,371 | 1,912 | 1,912 |
+
+Les colonnes sont des médianes sur les poses mesurées. Le rapport des variances empiriques utilise les moments centrés sur les mêmes blocs complets. Il est distinct du carré du rapport de deux médianes. Le calcul prédit par les covariances est une identité de décomposition du bruit sur les pixels voisins. Il vérifie la cohérence du calcul sans constituer une validation indépendante.
+
+La question scientifique est de savoir si le signal supplémentaire accumulé compense ce bruit. Pour y répondre il faut confronter les deux chemins à couvertures et mouvements identiques, avec la calibration du fond et un contrôle des fausses alertes. Un facteur calculé pour une autre mosaïque, après empilement, ne doit pas être appliqué comme une constante universelle.
