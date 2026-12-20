@@ -8,13 +8,15 @@
 | [Prétraitement multisaison](https://github.com/OortCloudd/ztf-sednoid-pilot/pull/2) | Variante autonome NumPy, correction par filtre, saisons et nuits réservées |
 | [Photométrie et injections](https://github.com/OortCloudd/ztf-sednoid-pilot/pull/3) | Démonstration synthétique, empreintes et mesure à trajectoire connue |
 
-[Consulter la branche de démonstration réunissant les trois modules](https://github.com/OortCloudd/ztf-sednoid-pilot/tree/pilot/repro). La branche permet les essais suivants sous Python 3.10 ou ultérieur.
+[Mesures sur cartes réelles](https://github.com/OortCloudd/ztf-sednoid-pilot/tree/pilot/measurements/measurements) · [Récupération à l’aveugle](https://github.com/OortCloudd/ztf-sednoid-pilot/blob/pilot/measurements/measurements/blind.md) · [Corrélations entre pixels](https://github.com/OortCloudd/ztf-sednoid-pilot/tree/pilot/noise/noise)
+
+[Consulter la branche de démonstration réunissant les quatre modules](https://github.com/OortCloudd/ztf-sednoid-pilot/tree/pilot/repro). La branche permet les essais suivants sous Python 3.10 ou ultérieur.
 
 ```bash
 git clone -b pilot/repro https://github.com/OortCloudd/ztf-sednoid-pilot.git
 cd ztf-sednoid-pilot
 python -m pip install -r requirements.txt
-python -m unittest test_coverage cleaning.test_seasonal
+python -m unittest test_coverage cleaning.test_seasonal noise.test_spatial
 python -m unittest discover -s photometry
 python photometry/experiment.py demo
 ```
