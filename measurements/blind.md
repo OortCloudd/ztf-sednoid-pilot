@@ -48,3 +48,24 @@ Le même lot restreint a été rejoué sur CPU aux deux pas, avec 96 012 hypoth�
 | 1× | 7,87 | 11,79 | 1/1 | 0 |
 
 Cette seule injection, à phase de pixel particulière, ne permet pas de départager les méthodes. L’amorce 2×2 était plus forte dans ce cas précis et les deux classements finaux ont conservé l’objet. L’écart de score après optimisation ne correspond pas à un gain mesuré de profondeur. Le test à grande échelle d’une source faible critiquement dépendante de la phase reste nécessaire. Les deux modes ont aussi passé le test de bout en bout sur une orbite artificielle à 149,95 UA sur CPU et sur L4.
+
+### Bruit par sous-époque et réponse à position connue
+
+Sur les mêmes cartes injectées du petit essai à r = 22, les 27 sous-époques du sens direct ont été calibrées aux deux pas. La médiane des dispersions estimées passe de 1,388 en 2×2 à 1,031 en 1×. Sur 613, sans injection, les valeurs correspondantes sont 1,310 et 1,049. Ces mesures dépendent du champ, du masque et de la fenêtre temporelle. Elles ne donnent pas un facteur universel de correction.
+
+Sur l’ensemble des 240 injections de 612 C02, 230 ont une couverture suffisante pour le diagnostic de réponse. Parmi elles, 229 ont une calibration exploitable et une réponse 1× positive. Sur **228 de ces 229 trajectoires**, le signal injecté rapporté au bruit local est supérieur au pas natif des cartes. La médiane des rapports individuels 2×2 / 1× vaut **0,596**. Les 10ᵉ et 90ᵉ percentiles sont de 0,453 et 0,768. Le test utilise 48 décalages de contrôle par trajectoire avant sélection des pics. [Méthode, effectifs et données agrégées](https://github.com/OortCloudd/ztf-sednoid-pilot/tree/pilot/noise/noise).
+
+Ce constat motive une première accumulation en 1× sur les petites zones destinées aux sources faibles. Une source éliminée à l’amorçage ne bénéficie jamais de l’affinage. La grille de mouvement, le nombre de positions et les maxima du bruit peuvent changer le résultat d’une recherche à l’aveugle.
+
+### Contrôles sur ciel sans injection
+
+Une petite fenêtre par paire de quadrants, avec les mêmes bornes de distance et la même surface aux deux pas. Chaque ligne couvre 96 012 hypothèses de mouvement dans chaque sens. L’indicateur de réserve est la médiane du score à trajectoire gelée sur les nuits écartées, pour toutes les propositions directes avant la sélection finale.
+
+| Groupe | Pas | Propositions directes / inversées | Familles retenues directes / inversées | Médiane en réserve |
+|---|---:|---:|---:|---:|
+| 612 C02 Q1 et Q2 | 1× | 1 / 0 | 0 / 0 | −0,77 |
+| 612 C02 Q1 et Q2 | 2×2 | 2 / 0 | 0 / 0 | −0,15 |
+| 613 C06 Q3 et Q4 | 1× | 6 / 6 | 0 / 0 | −0,42 |
+| 613 C06 Q3 et Q4 | 2×2 | 6 / 6 | 0 / 0 | +0,30 |
+
+Aucune piste n’est promue à partir de la réserve. Les fenêtres sont trop petites pour établir le taux de faux positifs à l’échelle d’un champ. Ces essais CPU ne permettent pas d’exclure un objet dans les quadrants observés.
